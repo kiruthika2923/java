@@ -1,0 +1,39 @@
+# Install jsonlite package if not already installed
+if (!requireNamespace("jsonlite", quietly = TRUE)) {
+  install.packages("jsonlite")
+}
+
+# Load jsonlite package
+library(jsonlite)
+
+# Create a sample JSON file
+json_text <- '{
+  "student": {
+    "id": 101,
+    "name": "Arun",
+    "course": "BCA"
+  },
+  "marks": [
+    {"subject": "Big Data Analytics", "score": 88},
+    {"subject": "Python", "score": 92},
+    {"subject": "Web Technology", "score": 85}
+  ],
+  "passed": true
+}'
+
+writeLines(json_text, "student_data.json")
+
+# Read data from JSON file
+data <- fromJSON("student_data.json")
+
+# Display structure
+cat("Structure of the JSON data:\n")
+str(data)
+
+# Display top-level elements
+cat("\nTop-level elements:\n")
+print(names(data))
+
+# Display marks records
+cat("\nMarks records:\n")
+print(data$marks)

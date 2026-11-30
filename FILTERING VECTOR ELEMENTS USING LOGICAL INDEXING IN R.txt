@@ -1,0 +1,6 @@
+my_vector <- c(5, 12, 8, 15, 3, 20, 9, 11)
+cat("Original Vector:\n")
+print(my_vector)
+filtered_vector <- my_vector[my_vector > 10]
+cat("\nFiltered Vector (values > 10):\n")
+print(filtered_vector)

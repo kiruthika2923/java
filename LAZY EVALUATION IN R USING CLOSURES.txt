@@ -1,0 +1,16 @@
+lazy_computation <- function(expr) {
+  expression_to_run <- substitute(expr)
+  environment_to_run <- parent.frame()
+  function() {
+    eval(expression_to_run, envir = environment_to_run)
+  }
+}
+heavy_calc <- function() {
+  Sys.sleep(2)  
+ cat("Performing heavy calculation...\n")
+  return(sum(1:10000))
+}
+lazy_val <- lazy_computation(heavy_calc())
+cat("The lazy variable has been defined, but the computation has not run yet.\n")
+result <- lazy_val()
+cat("The computation is now complete. The result is:", result, "\n")

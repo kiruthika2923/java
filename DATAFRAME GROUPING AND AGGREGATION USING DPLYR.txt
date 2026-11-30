@@ -1,0 +1,25 @@
+# Load the dplyr package
+library(dplyr)
+
+# 1. Construct a DataFrame
+data <- data.frame(
+  Category = c("A", "B", "A", "C", "B", "A", "C", "B"),
+  Value1 = c(10, 15, 12, 18, 20, 11, 22, 16),
+  Value2 = c(5, 7, 6, 9, 8, 5, 10, 7)
+)
+
+# 2. Print original DataFrame
+print("Original DataFrame:")
+print(data)
+
+# 3. Grouping and Aggregation
+aggregated_data <- data %>%
+  group_by(Category) %>%
+  summarise(
+    Sum_Value1 = sum(Value1),
+    Mean_Value2 = mean(Value2)
+  )
+
+# 4. Print aggregated DataFrame
+print("Aggregated DataFrame:")
+print(aggregated_data)

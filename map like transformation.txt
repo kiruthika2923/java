@@ -1,0 +1,6 @@
+square_vector<- function(x)
+ {  
+ x^2 }
+  my_numbers<- c(1, 2, 3, 4, 5)
+ squared_result<- square_vector(my_numbers)
+ print(squared_result)

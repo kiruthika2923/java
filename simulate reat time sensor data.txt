@@ -1,0 +1,8 @@
+ num_readings<- 20  
+interval_seconds<- 2
+cat("Simulating real-time temperature readings...\n") 
+ for (i in 1:num_readings) {
+   temperature <- round(runif(1, min = 20, max = 25), 2) 
+   timestamp <- Sys.time() 
+ cat(paste0("Timestamp: ", timestamp, " | Temperature: ", temperature, " °C\n")) 
+  Sys.sleep(interval_seconds) }

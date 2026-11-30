@@ -1,0 +1,26 @@
+# Load the igraph package
+library(igraph)
+
+# 1. Construct a basic undirected graph
+g <- graph_from_literal(A-B, A-C, B-C, B-D, C-E, D-E)
+
+# 2. Display the graph summary
+cat("Graph structure:\n")
+print(g)
+
+# 3. Display number of vertices and edges
+cat("\nNumber of vertices:", vcount(g), "\n")
+cat("Number of edges:", ecount(g), "\n")
+
+# 4. Display degree of each vertex
+cat("\nDegree of each vertex:\n")
+print(degree(g))
+
+# 5. Visualize the graph
+plot(g,
+     vertex.color = "skyblue",
+     vertex.size = 35,
+     vertex.label.color = "black",
+     vertex.label.cex = 1.2,
+     edge.color = "gray40",
+     main = "Basic Undirected Graph")

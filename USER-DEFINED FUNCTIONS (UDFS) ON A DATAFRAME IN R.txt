@@ -1,0 +1,34 @@
+# 1. Create a data frame
+employees <- data.frame(
+  Name = c("Arun", "Priya", "Karthik", "Divya", "Rahul"),
+  Salary = c(25000, 32000, 28000, 45000, 38000)
+)
+
+cat("Original Data Frame:\n")
+print(employees)
+
+# 2. Define a function to increase salary
+increase_salary <- function(salary, percent) {
+  new_salary <- salary + (salary * percent / 100)
+  return(new_salary)
+}
+
+# 3. Apply 10% salary increment
+employees$New_Salary <- increase_salary(employees$Salary, 10)
+
+# 4. Define salary category function
+salary_category <- function(s) {
+  if (s >= 40000) {
+    return("High")
+  } else if (s >= 30000) {
+    return("Medium")
+  } else {
+    return("Low")
+  }
+}
+
+# 5. Apply function using sapply()
+employees$Category <- sapply(employees$New_Salary, salary_category)
+
+cat("\nData Frame after applying the UDFs:\n")
+print(employees)
